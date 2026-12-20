@@ -46,6 +46,23 @@ button{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:6px;border:1p
 button.pri{background:var(--navy);color:#fff}
 #msg{text-align:center;min-height:1.6em;margin-top:8px;font-weight:700;color:var(--acorn)}
 .clues{flex:1;min-width:280px;max-width:460px}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:8px;margin:0 0 10px;border-radius:0 0 8px 8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#bar button{flex:none;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:1rem}
+#bar .txt{flex:1;font-size:.92rem;line-height:1.4}
+#bar .txt b{display:inline-block;background:var(--acorn);border-radius:4px;padding:0 6px;margin-right:6px;font-size:.8rem}
+@media (max-width:700px){
+  header{padding:12px 12px 10px}
+  header h1{font-size:1.15rem}
+  header p{font-size:.8rem;margin-top:2px}
+  main{padding:0 8px 16px;gap:16px}
+  .board{width:100%}
+  #grid{margin:0 auto}
+  .final{padding:10px 8px}
+  .final p{font-size:.85rem}
+  .final .b{width:36px;height:40px}
+  .tools button{padding:6px 10px;font-size:.85rem}
+  .clues{min-width:0;max-width:none;width:100%}
+}
 .clues h2{font-size:1rem;color:#fff;background:var(--acorn);padding:4px 10px;border-radius:4px;margin:0 0 6px}
 .clues ol{list-style:none;margin:0 0 18px;padding:0}
 .clues li{padding:5px 8px;border-radius:4px;cursor:pointer;font-size:.93rem}
@@ -82,6 +99,7 @@ footer{text-align:center;font-size:.78rem;color:#777;padding:0 16px 24px}
 </header>
 <main>
   <div class="board">
+    <div id="bar"><button id="prev" aria-label="前のカギ">◀</button><div class="txt" id="bartxt"></div><button id="next" aria-label="次のカギ">▶</button></div>
     <div id="grid"></div>
     <input id="ime" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="final" id="final">
@@ -109,7 +127,8 @@ footer{text-align:center;font-size:.78rem;color:#777;padding:0 16px 24px}
 const D = {"H": 13, "W": 16, "cells": {"3,4": "ド", "3,5": "ン", "3,6": "グ", "3,7": "リ", "3,8": "ボ", "3,9": "ウ", "3,10": "シ", "2,9": "ト", "4,9": "ヒ", "5,9": "ヨ", "6,9": "ウ", "2,5": "ヨ", "4,5": "ジ", "5,5": "ユ", "6,5": "ウ", "6,7": "ゴ", "6,8": "ト", "6,10": "チ", "6,11": "グ", "6,12": "ル", "6,13": "メ", "7,10": "ヤ", "8,10": "レ", "9,10": "ン", "10,10": "ジ", "9,7": "ギ", "9,8": "フ", "9,9": "ケ", "8,8": "ギ", "10,8": "タ", "11,8": "ビ", "0,7": "ツ", "1,7": "ナ", "2,7": "ガ", "6,2": "リ", "6,3": "ヨ", "6,4": "コ", "0,5": "ゴ", "0,6": "ガ", "1,12": "テ", "2,12": "ク", "3,12": "ノ", "4,12": "ア", "5,12": "ク", "7,12": "ー", "4,13": "ユ", "4,14": "ガ", "4,15": "シ", "7,3": "ウ", "8,3": "セ", "9,3": "イ", "5,15": "ア", "6,15": "ワ", "7,15": "セ", "9,0": "コ", "9,1": "ウ", "9,2": "カ", "10,2": "シ", "11,2": "ノ", "12,2": "キ", "8,4": "ン", "8,5": "イ", "8,6": "ン", "12,0": "ゲ", "12,1": "ン"}, "clues": [{"n": 6, "d": "A", "r": 3, "c": 4, "ans": "ドングリボウシ", "orig": "ドングリボウシ", "clue": "ノアちゃんの宝物。シンボルツリーの樫の木から出てきた"}, {"n": 5, "d": "D", "r": 2, "c": 9, "ans": "トウヒヨウ", "orig": "トウヒョウ", "clue": "社員の発案→有志のデザイン→全社員〜で誕生"}, {"n": 4, "d": "D", "r": 2, "c": 5, "ans": "ヨンジユウ", "orig": "ヨンジュウ", "clue": "創業〜年の節目（2024年）に誕生"}, {"n": 11, "d": "A", "r": 6, "c": 7, "ans": "ゴトウチグルメ", "orig": "ゴトウチグルメ", "clue": "メッセージで「大好き」と言っている、その土地ならではの食べ物"}, {"n": 12, "d": "D", "r": 6, "c": 10, "ans": "チヤレンジ", "orig": "チャレンジ", "clue": "自慢は、あふれる〜精神"}, {"n": 17, "d": "A", "r": 9, "c": 7, "ans": "ギフケン", "orig": "ギフケン", "clue": "ノアちゃんの出身地"}, {"n": 14, "d": "D", "r": 8, "c": 8, "ans": "ギフタビ", "orig": "ギフタビ", "clue": "ハッシュタグ「#ノアちゃんの〜」"}, {"n": 2, "d": "D", "r": 0, "c": 7, "ans": "ツナガリ", "orig": "ツナガリ", "clue": "「人との〜を大切にしたい！」"}, {"n": 9, "d": "A", "r": 6, "c": 2, "ans": "リヨコウ", "orig": "リョコウ", "clue": "趣味は〜と航海"}, {"n": 1, "d": "A", "r": 0, "c": 5, "ans": "ゴガツ", "orig": "ゴガツ", "clue": "誕生発表の日は2024年の〜27日"}, {"n": 3, "d": "D", "r": 1, "c": 12, "ans": "テクノアクルー", "orig": "テクノアクルー", "clue": "ノアちゃんはこの仲間の一員（社員のこと）"}, {"n": 7, "d": "A", "r": 4, "c": 12, "ans": "アユガシ", "orig": "アユガシ", "clue": "大好きな食べ物。岐阜名物のお菓子"}, {"n": 10, "d": "D", "r": 6, "c": 3, "ans": "ヨウセイ", "orig": "ヨウセイ", "clue": "ノアちゃんの正体。X のプロフィールにも「〜です🧚」"}, {"n": 8, "d": "D", "r": 4, "c": 15, "ans": "シアワセ", "orig": "シアワセ", "clue": "「縁のあったみなさんを〜にしたい！」"}, {"n": 15, "d": "A", "r": 9, "c": 0, "ans": "コウカイ", "orig": "コウカイ", "clue": "趣味は旅行と〜"}, {"n": 16, "d": "D", "r": 9, "c": 2, "ans": "カシノキ", "orig": "カシノキ", "clue": "テクノアのシンボルツリー"}, {"n": 13, "d": "A", "r": 8, "c": 3, "ans": "センイン", "orig": "センイン", "clue": "お気に入りの服は〜のユニフォーム"}, {"n": 18, "d": "A", "r": 12, "c": 0, "ans": "ゲンキ", "orig": "ゲンキ", "clue": "性格は〜いっぱい！食べることが大好き"}], "key": ["5,15", "6,2", "0,6", "2,9", "9,1"]};
 const grid = document.getElementById('grid'), ime = document.getElementById('ime'), msg = document.getElementById('msg');
 const H = D.H, W = D.W;
-const S = Math.max(24, Math.min(40, Math.floor((Math.min(window.innerWidth, 640) - 40) / W)));
+const avail = Math.min(document.querySelector('main').clientWidth - (window.innerWidth <= 700 ? 16 : 32), 640);
+const S = Math.max(18, Math.min(40, Math.floor((avail - 4) / W)));
 grid.style.setProperty('--s', S + 'px');
 document.documentElement.style.setProperty('--s', S + 'px');
 grid.style.gridTemplateColumns = `repeat(${W}, ${S}px)`;
@@ -142,7 +161,7 @@ const lists = { A: document.getElementById('across'), D: document.getElementById
 D.clues.sort((a, b) => a.n - b.n).forEach(cl => {
   const li = document.createElement('li');
   li.innerHTML = `<b>${cl.n}</b>${cl.clue}<span class="len">（${cl.ans.length}文字）</span>`;
-  li.onclick = () => { cur = cl; pos = 0; focus(); };
+  li.onclick = () => { cur = cl; pos = 0; focus(); if (window.innerWidth <= 700) document.querySelector('.board').scrollIntoView({ behavior: 'smooth' }); };
   cl.li = li; lists[cl.d].appendChild(li);
 });
 const keyt = document.getElementById('keyt');
@@ -164,6 +183,7 @@ function focus() {
   ks.forEach(k => cells[k].classList.add('hl'));
   cells[ks[pos]].classList.add('cur');
   cur.li.classList.add('act');
+  document.getElementById('bartxt').innerHTML = `<b>${cur.d === 'A' ? 'ヨコ' : 'タテ'} ${cur.n}</b>${cur.clue}（${cur.ans.length}文字）`;
   const rect = cells[ks[pos]];
   ime.style.left = rect.offsetLeft + 'px'; ime.style.top = rect.offsetTop + 'px';
   ime.focus({ preventScroll: true });
@@ -210,6 +230,10 @@ ime.addEventListener('keydown', e => {
     cur = arr[(arr.indexOf(cur) + (e.shiftKey ? arr.length - 1 : 1)) % arr.length]; pos = 0; focus();
   }
 });
+const ORDER = () => D.clues.slice().sort((a,b)=>a.d===b.d?a.n-b.n:(a.d==='A'?-1:1));
+function step(d) { const arr = ORDER(); cur = arr[(arr.indexOf(cur) + d + arr.length) % arr.length]; pos = 0; focus(); }
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
 function updDone() { D.clues.forEach(c => c.li.classList.toggle('done', cellsOf(c).every(k => val[k]))); }
 document.getElementById('check').onclick = () => {
   focus();
